@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* تم اختصاصی آلپ فود بر اساس رنگ‌های واقعی لوگو (مشکی و طلایی) */
+@theme {
+  --color-alp-primary: #111111;      /* مشکی خالص و لوکس */
+  --color-alp-accent: #FFB800;       /* زرد طلایی دقیق لوگوی آلپ */
+  --color-alp-accentHover: #E6A100;  /* طلایی تیره برای هاور */
+  --color-alp-light: #F9F9FB;       /* پس‌زمینه روشن و مینیمال آیفونی */
+  --color-alp-muted: #64748B;       /* خاکستری برای متن‌های کم‌اهمیت */
+  --color-alp-surface: #FFFFFF;     /* سفید برای کارت‌ها */
+
+  --shadow-glow: 0 0 40px -10px rgba(255, 184, 0, 0.2); /* هاله نور طلایی */
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.03);
+  --shadow-float: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+
+  --animate-float: float 6s ease-in-out infinite;
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-alp-light text-alp-primary antialiased;
+    direction: rtl;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    font-family: var(--font-vazirmatn), system-ui, sans-serif;
+  }
+
+  /* اسکرول‌بار لوکس مشکی و طلایی */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F1F1F5; 
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #111111; 
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FFB800; 
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-xl border border-white/40 shadow-glass;
+  }
+  
+  .glowing-card {
+    @apply relative overflow-hidden bg-white rounded-[2rem] border border-gray-100/80 transition-all duration-500 hover:shadow-glow hover:-translate-y-2;
+  }
+}
